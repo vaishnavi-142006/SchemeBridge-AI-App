@@ -87,6 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#172d50" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
       { title: "SchemeBridge AI — Government schemes for citizens" },
       { name: "description", content: "Find government schemes you qualify for, check documents and plan your application in English, Hindi or Kannada." },
       { name: "author", content: "SchemeBridge AI" },
@@ -104,6 +106,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -127,6 +131,18 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+    useEffect(() => {
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then(() => {
+          console.log("SchemeBridge service worker registered");
+        })
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+        });
+    }
+  }, []);
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const [auth, setAuth] = useState<{ user: User | null; ready: boolean }>({ user: null, ready: false });
