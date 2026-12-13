@@ -1,0 +1,10 @@
+# Netlify build settings for this TanStack Start app.
+# Nitro's "netlify" preset writes static assets to dist/ and the SSR
+# server function to .netlify/functions-internal/, which Netlify picks up.
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NITRO_PRESET = "netlify"

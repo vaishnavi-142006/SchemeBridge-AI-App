@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchemeBridge AI — Scholarships & schemes for students</title>
+  <meta name="description" content="Find government scholarships you qualify for, check documents and plan your application in English, Hindi or Kannada.">
+  <meta name="author" content="Raising Stars">
+  <meta property="og:title" content="SchemeBridge AI — Scholarships for students">
+  <meta property="og:description" content="Personalised scholarship matching with official sources, document checklists and deadline reminders.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="developer-strip">
+      Developed by <strong>Raising Stars</strong> · <a href="mailto:raisingstars1235@gmail.com">raisingstars1235@gmail.com</a>
+    </div>
+    <div class="navigation-bar">
+      <div class="container navigation-inner">
+        <div class="brand-group">
+          <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <a class="brand" href="#/" aria-label="SchemeBridge AI home">
+            <span class="brand-mark">S</span>
+            <span>SchemeBridge <span class="saffron-text">AI</span></span>
+          </a>
+        </div>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-action="language" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-action="language" data-lang="hi" aria-pressed="false">हिं</button>
+          <button type="button" data-action="language" data-lang="kn" aria-pressed="false">ಕನ್ನ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+  <aside class="menu-drawer" id="menu-drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-heading">
+      <div>
+        <p class="drawer-title">SchemeBridge AI</p>
+        <p class="drawer-subtitle">Scholarships made simple</p>
+      </div>
+      <button class="icon-button" id="menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#/" data-nav="/"><span>⌂</span> Home</a>
+      <a href="#/search" data-nav="/search"><span>⌕</span> Search schemes</a>
+      <a href="#/assistant" data-nav="/assistant"><span>✦</span> AI assistant</a>
+      <a href="#/deadlines" data-nav="/deadlines"><span>◷</span> My deadlines</a>
+      <a href="#/help" data-nav="/help"><span>?</span> Help center</a>
+    </nav>
+    <div class="drawer-contact">
+      <p>Developed by <strong>Raising Stars</strong></p>
+      <a href="mailto:raisingstars1235@gmail.com">raisingstars1235@gmail.com</a>
+    </div>
+  </aside>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="noscript">Please enable JavaScript to use SchemeBridge AI.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    SchemeBridge AI · Developed by Raising Stars · <a href="mailto:raisingstars1235@gmail.com">raisingstars1235@gmail.com</a>
+    <br>Dates and links from official government portals. Portals can extend dates — check before the last day.
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
